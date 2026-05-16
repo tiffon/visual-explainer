@@ -28,16 +28,17 @@ This skill fixes that. Real typography, dark/light themes, interactive Mermaid d
 
 ## Install
 
-| Harness | Support | Install path / behavior |
-|---|---|---|
-| Claude Code | Marketplace plugin | Preserved marketplace shape with source at `plugins/visual-explainer/` |
-| Pi | Package metadata plus installer | `package.json` advertises the skill and prompts; `install-pi.sh` installs to `~/.pi/agent/skills/visual-explainer` and `~/.pi/agent/prompts/` |
-| Codex CLI | Native skill path plus optional prompts | Copy to `~/.codex/skills/visual-explainer`; optional prompts go in `~/.codex/prompts/` if your Codex build supports them |
-| OpenCode/opencode | Observed skill/command paths | Copy to `~/.config/opencode/skill/visual-explainer`; optional commands go in `~/.config/opencode/command/` |
-| Cursor | Rules-based guidance | Add the supplied `.mdc` rule; Cursor is not treated as native Agent Skills support |
-| OpenClaw | Lightweight AGENTS/rules guidance | Use the supplied AGENTS guidance with the canonical skill directory |
+| Harness           | Support                                 | Install path / behavior                                                                                                                       |
+| ----------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code       | Marketplace plugin                      | Preserved marketplace shape with source at `plugins/visual-explainer/`                                                                        |
+| Pi                | Package metadata plus installer         | `package.json` advertises the skill and prompts; `install-pi.sh` installs to `~/.pi/agent/skills/visual-explainer` and `~/.pi/agent/prompts/` |
+| Codex CLI         | Native skill path plus optional prompts | Copy to `~/.codex/skills/visual-explainer`; optional prompts go in `~/.codex/prompts/` if your Codex build supports them                      |
+| OpenCode/opencode | Observed skill/command paths            | Copy to `~/.config/opencode/skill/visual-explainer`; optional commands go in `~/.config/opencode/command/`                                    |
+| Cursor            | Rules-based guidance                    | Add the supplied `.mdc` rule; Cursor is not treated as native Agent Skills support                                                            |
+| OpenClaw          | Lightweight AGENTS/rules guidance       | Use the supplied AGENTS guidance with the canonical skill directory                                                                           |
 
 **Claude Code (marketplace):**
+
 ```shell
 /plugin marketplace add nicobailon/visual-explainer
 /plugin install visual-explainer@visual-explainer-marketplace
@@ -46,11 +47,13 @@ This skill fixes that. Real typography, dark/light themes, interactive Mermaid d
 Note: Claude Code plugins namespace commands as `/visual-explainer:command-name`.
 
 **Pi:**
+
 ```bash
 pi install git:github.com/nicobailon/visual-explainer
 ```
 
 Or from a local checkout:
+
 ```bash
 git clone --depth 1 https://github.com/nicobailon/visual-explainer.git
 pi install ./visual-explainer
@@ -69,7 +72,7 @@ If you previously used the old curl/manual installer, remove those copied files 
 
 ```bash
 rm -rf ~/.pi/agent/skills/visual-explainer
-rm -f ~/.pi/agent/prompts/{diff-review,fact-check,generate-slides,generate-visual-plan,generate-web-diagram,plan-review,project-recap,share-page}.md
+rm -f ~/.pi/agent/prompts/{diff-review,fact-check,generate-slides,generate-visual-plan,generate-web-diagram,plan-review,project-recap}.md
 ```
 
 The legacy installer still works if you prefer copied files over package management:
@@ -79,6 +82,7 @@ curl -fsSL https://raw.githubusercontent.com/nicobailon/visual-explainer/main/in
 ```
 
 **Codex CLI:**
+
 ```bash
 git clone --depth 1 https://github.com/nicobailon/visual-explainer.git /tmp/visual-explainer
 
@@ -94,6 +98,7 @@ rm -rf /tmp/visual-explainer
 Invoke with `$visual-explainer` or ask Codex to use the `visual-explainer` skill. If prompts are installed and supported, use `/prompts:diff-review`, `/prompts:plan-review`, etc.
 
 **OpenCode/opencode:**
+
 ```bash
 git clone --depth 1 https://github.com/nicobailon/visual-explainer.git /tmp/visual-explainer
 
@@ -118,16 +123,15 @@ Use `configs/openclaw/AGENTS.md` as lightweight project guidance and copy or ref
 
 ## Commands
 
-| Command | What it does |
-|---------|-------------|
-| `/generate-web-diagram` | Generate an HTML diagram for any topic |
+| Command                 | What it does                                                     |
+| ----------------------- | ---------------------------------------------------------------- |
+| `/generate-web-diagram` | Generate an HTML diagram for any topic                           |
 | `/generate-visual-plan` | Generate a visual implementation plan for a feature or extension |
-| `/generate-slides` | Generate a magazine-quality slide deck |
-| `/diff-review` | Visual diff review with architecture comparison and code review |
-| `/plan-review` | Compare a plan against the codebase with risk assessment |
-| `/project-recap` | Mental model snapshot for context-switching back to a project |
-| `/fact-check` | Verify accuracy of a document against actual code |
-| `/share-page` | Deploy an HTML page to Vercel and get a live URL |
+| `/generate-slides`      | Generate a magazine-quality slide deck                           |
+| `/diff-review`          | Visual diff review with architecture comparison and code review  |
+| `/plan-review`          | Compare a plan against the codebase with risk assessment         |
+| `/project-recap`        | Mental model snapshot for context-switching back to a project    |
+| `/fact-check`           | Verify accuracy of a document against actual code                |
 
 The agent also kicks in automatically when it's about to dump a complex table in the terminal (4+ rows or 3+ columns) — it renders HTML instead.
 
@@ -164,8 +168,6 @@ plugins/
     │   ├── mermaid-flowchart.html
     │   ├── data-table.html
     │   └── slide-deck.html
-    └── scripts/
-        └── share.sh       ← deploy HTML to Vercel for sharing
 ```
 
 **Output:** `~/.agent/diagrams/filename.html` → opens in browser
@@ -177,7 +179,6 @@ The skill routes to the right approach automatically: Mermaid for flowcharts and
 - Generated HTML is portable and self-contained, but auto-opening depends on the harness, browser access, and sandbox rules.
 - All harnesses write visual output to `~/.agent/diagrams/` unless the user asks for a different path.
 - Switching OS theme requires a page refresh for Mermaid SVGs.
-- `/share-page` uses `plugins/visual-explainer/scripts/share.sh`, which expects a Pi-compatible `vercel-deploy` skill in a standard Pi skill location. Other harnesses can still generate and open pages, but sharing may need that dependency installed separately.
 - Results vary by model capability.
 
 ## Credits
